@@ -4,7 +4,8 @@ import { AuthService } from './auth.service.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
-console.log('JWT_SECRET:', process.env.JWT_SECRET);
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+
 @Module({
   imports: [
     PrismaModule,
@@ -19,6 +20,6 @@ console.log('JWT_SECRET:', process.env.JWT_SECRET);
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [AuthService, JwtAuthGuard],
 })
 export class AuthModule {}
