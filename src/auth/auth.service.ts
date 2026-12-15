@@ -66,4 +66,17 @@ export class AuthService {
 
     return { accessToken };
   }
+
+  async getMe(userId: string) {
+    return this.prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+      select: {
+        id: true,
+        email: true,
+        createdAt: true,
+      },
+    });
+  }
 }
