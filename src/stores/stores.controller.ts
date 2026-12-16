@@ -1,7 +1,8 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { CreateStoreDto } from './dto/create-store.dto.js';
 import { StoresService } from './stores.service.js';
+import { Request } from 'express';
 
 @Controller()
 export class StoresController {
@@ -9,7 +10,7 @@ export class StoresController {
 
   @UseGuards(JwtAuthGuard)
   @Post('/stores')
-  create(@Body() dto: CreateStoreDto) {
-    return this.storesService.create(dto);
+  create(@Body() dto: CreateStoreDto, @Req() request: Request & { user: any }) {
+    return this.storesService.create(dto, request.user.sub);
   }
 }
