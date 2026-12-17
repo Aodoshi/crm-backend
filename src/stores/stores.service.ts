@@ -35,4 +35,17 @@ export class StoresService {
       return store;
     });
   }
+
+  async getStores(userId: string) {
+    const memberships = await this.prisma.membership.findMany({
+      where: {
+        userId,
+      },
+      include: {
+        store: true,
+      },
+    });
+
+    return memberships;
+  }
 }
